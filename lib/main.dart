@@ -13,7 +13,7 @@ import 'state/app_state.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (Config.supabaseUrl.isEmpty || Config.supabaseAnonKey.isEmpty) {
+  if (Config.supabaseUrl.isEmpty || Config.supabasePublishableKey.isEmpty) {
     runApp(const _MissingConfigApp());
     return;
   }
@@ -120,7 +120,7 @@ class _MissingConfigApp extends StatelessWidget {
             padding: EdgeInsets.all(24),
             child: Text(
               'ينقص إعداد Supabase.\nشغّل التطبيق مع:\n'
-              '--dart-define=SUPABASE_URL=...\n--dart-define=SUPABASE_ANON_KEY=...',
+              '--dart-define=SUPABASE_URL=...\n--dart-define=SUPABASE_PUBLISHABLE_KEY=...',
               textAlign: TextAlign.center,
             ),
           ),
