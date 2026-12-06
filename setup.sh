@@ -4,6 +4,13 @@ set -euo pipefail
 
 flutter create --platforms=android --org ma.stationplus --project-name station_plus .
 
+# Flutter may generate its stock counter widget test when creating the Android
+# platform. It targets the template MyApp, which this app does not define.
+# Remove only that untouched template; preserve real project tests.
+if [[ -f test/widget_test.dart ]] && grep -q "Counter increments smoke test" test/widget_test.dart; then
+  rm test/widget_test.dart
+fi
+
 python3 - <<'PY'
 p = 'android/app/src/main/AndroidManifest.xml'
 s = open(p, encoding='utf-8').read()
