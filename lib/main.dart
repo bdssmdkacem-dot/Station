@@ -20,7 +20,7 @@ Future<void> main() async {
 
   await Supabase.initialize(
     url: Config.supabaseUrl,
-    publishableKey: Config.supabaseAnonKey,
+    publishableKey: Config.supabasePublishableKey,
   );
   final prefs = await SharedPreferences.getInstance();
   final state = AppState(Api(Supabase.instance.client), prefs);
