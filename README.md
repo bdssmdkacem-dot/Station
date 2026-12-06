@@ -25,7 +25,7 @@
    flutter test
    flutter run \\
      --dart-define=SUPABASE_URL=https://xxxx.supabase.co \\
-     --dart-define=SUPABASE_ANON_KEY=eyJ...
+     --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
 4. **APK للاختبار:** `flutter build apk --release --dart-define=...` (نفس المفتاحين).
 
