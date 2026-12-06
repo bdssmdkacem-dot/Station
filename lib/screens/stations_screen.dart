@@ -29,6 +29,7 @@ class _StationsScreenState extends State<StationsScreen> {
     switch (_sort) {
       case _Sort.distance:
         list.sort(byDistance);
+        break;
       case _Sort.price:
         list.sort((a, b) {
           // الأسعار الصالحة أولاً، ثم القديمة، ثم بلا سعر
@@ -41,6 +42,7 @@ class _StationsScreenState extends State<StationsScreen> {
           }
           return byDistance(a, b);
         });
+        break;
       case _Sort.saving:
         list.sort((a, b) {
           final sa = a.isUsable ? (st.savingFor(a) ?? -1e9) : -1e9;
@@ -48,6 +50,7 @@ class _StationsScreenState extends State<StationsScreen> {
           final c = sb.compareTo(sa);
           return c != 0 ? c : byDistance(a, b);
         });
+        break;
     }
     return list;
   }
