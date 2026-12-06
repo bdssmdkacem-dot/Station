@@ -1,7 +1,7 @@
 /// إعدادات التطبيق. المفاتيح تُمرَّر عند التشغيل عبر --dart-define ولا تُكتب في الكود.
 class Config {
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  static const supabasePublishableKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  static const supabasePublishableKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
   /// مركز أكادير (يُستعمل إذا تعذّر تحديد موقع المستخدم).
   static const defaultLat = 30.4278;
