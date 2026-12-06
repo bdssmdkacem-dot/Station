@@ -148,6 +148,10 @@ begin
     raise exception 'unknown_station';
   end if;
 
+  -- تسلسل بلاغات المستخدم والمحطة لمنع تجاوز حدود المعدل وسباقات تحديث السعر.
+  perform pg_advisory_xact_lock(hashtextextended(v_uid::text, 0));
+  perform 1 from public.stations where id = p_station and is_active for update;
+
   select count(*) into v_today
     from public.price_reports
    where user_id = v_uid and created_at > now() - interval '24 hours';
@@ -206,9 +210,16 @@ begin
     v_status := 'updated';
   end if;
 
-  insert into public.profiles (id, points) values (v_uid, 5)
-  on conflict (id) do update set points = public.profiles.points + 5
-  returning points into v_points;
+  -- لا تُمنح نقاط على البلاغ المعلّق حتى يُعتمد السعر.
+  if v_status = 'pending' then
+    select coalesce(points, 0) into v_points
+      from public.profiles where id = v_uid;
+    v_points := coalesce(v_points, 0);
+  else
+    insert into public.profiles (id, points) values (v_uid, 5)
+    on conflict (id) do update set points = public.profiles.points + 5
+    returning points into v_points;
+  end if;
 
   return jsonb_build_object('status', v_status, 'points', v_points);
 end;
